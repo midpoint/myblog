@@ -1,0 +1,62 @@
+.ctrl-scroll-zoom-status {
+  cursor: pointer;
+}
+
+.ctrl-scroll-zoom-hidden {
+  display: none;
+}
+
+/* "Note content only" zoom target: scale just the open note (editor and
+   reading view); the ribbon, sidebars and tab bar stay at 100%. Obsidian
+   mirrors this stylesheet into pop-out windows.
+   Descendant selectors on purpose — the reading view sits behind wrapper
+   elements (.markdown-reading-view), so strict child chains miss it.
+   The editor is zoomed at its scroll container (.cm-scroller), not at the
+   .cm-sizer inside it: CodeMirror detects a scale on the scroll container
+   and compensates its caret/selection drawing for it, so the drawn caret
+   stays where you click (issue #1); a scaled .cm-sizer defeats that
+   compensation and the caret drifts by the scroll offset. */
+body.csz-content-zoom .view-content .markdown-preview-view,
+body.csz-content-zoom .view-content .markdown-source-view .cm-scroller {
+  zoom: var(--csz-zoom, 1);
+}
+
+/* Figure breakout (v1.5.0): images carry max-width: 100%, so a figure that
+   already fills the line/pane cannot get any bigger when the note zooms in —
+   the text grows but the figure sits at its cap. With figure zoom enabled,
+   raise the cap by the zoom factor so the image keeps growing, and let its
+   embed scroll sideways to pan the part that leaves the pane. At 100% the
+   cap equals the normal one, so the layout is unchanged. */
+body.csz-content-zoom.csz-zoom-figures .view-content .markdown-preview-view .image-embed,
+body.csz-content-zoom.csz-zoom-figures .view-content .cm-sizer .image-embed {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+body.csz-content-zoom.csz-zoom-figures .view-content .markdown-preview-view .image-embed img,
+body.csz-content-zoom.csz-zoom-figures .view-content .cm-sizer .image-embed img {
+  max-width: calc(100% * var(--csz-zoom, 1));
+}
+
+/* Live Preview (Obsidian 1.14+) wraps the image and pins it with
+   width: 100%, which a raised max-width cannot exceed — the figure could
+   shrink but never grow. width: auto restores natural sizing (identical
+   at 100%: min(natural, pane) both ways) and lets the cap above take over
+   when zoomed in. Drag-resized images carry a width attribute and keep it. */
+body.csz-content-zoom.csz-zoom-figures .view-content .markdown-preview-view .image-embed .image-wrapper img:not([width]),
+body.csz-content-zoom.csz-zoom-figures .view-content .cm-sizer .image-embed .image-wrapper img:not([width]) {
+  width: auto;
+}
+
+/* CSS zoom compounds when renderers nest, so neutralize inner renderers
+   (embeds via ![[note]], table-cell editors) and views that already have
+   their own spatial zoom (Canvas cards). These come later and are more
+   specific, so they win over the rule above. */
+body.csz-content-zoom .view-content .markdown-preview-view .markdown-preview-view,
+body.csz-content-zoom .view-content .markdown-preview-view .cm-scroller,
+body.csz-content-zoom .view-content .cm-scroller .markdown-preview-view,
+body.csz-content-zoom .view-content .cm-scroller .cm-scroller,
+body.csz-content-zoom .view-content .canvas-wrapper .markdown-preview-view,
+body.csz-content-zoom .view-content .canvas-wrapper .cm-scroller {
+  zoom: 1;
+}

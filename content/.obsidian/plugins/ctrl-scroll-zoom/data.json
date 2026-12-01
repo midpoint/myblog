@@ -1,0 +1,12 @@
+{
+  "zoomTarget": "content",
+  "migratedContentDefault": true,
+  "step": 0.1,
+  "minZoom": 0.3,
+  "maxZoom": 5,
+  "modifier": "ctrl",
+  "passThroughViews": true,
+  "zoomFigures": true,
+  "showStatusBar": true,
+  "zoomFactor": 1.6105
+}
