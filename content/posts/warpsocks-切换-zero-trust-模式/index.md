@@ -6,6 +6,7 @@ tags = []
 categories = []
 +++
 
+https://github.com/DejavuMoe/warpsocks
 # warpsocks 切换 Zero Trust 模式
 
 ## 1. 开通 Zero Trust
