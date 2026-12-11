@@ -1,5 +1,5 @@
 +++
-title = "用ai联系口语"
+title = "用ai练习口语"
 date = 2026-12-07T08:33:24+08:00
 draft = false
 tags = []
