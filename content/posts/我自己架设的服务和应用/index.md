@@ -20,3 +20,5 @@ categories = []
 12. IPTV：http://127.0.0.1:1905/密码/admin  （minit200）
 13. V2rayA：http://127.0.0.1:2017/  （minit200）
 14. 博客：https://midpoint.github.io/myblog/
+15. 小学语数英学习平台：https://study.majun.eu.org（soul）
+16. 
